@@ -184,3 +184,16 @@ code.inline-code {
 }
 
 button:focus-visible { outline: 2px solid var(--vscode-focusBorder); outline-offset: 2px; }
+
+#messages:not(:empty) + #starters { display:none; }
+#starters { display:grid; gap:6px; padding:12px; max-height:55vh; overflow:auto; }
+#starters strong { padding:0 4px 4px; }
+#starters button {
+    display:flex; align-items:center; gap:9px; text-align:start; padding:9px 10px;
+    background:var(--vscode-input-background); color:var(--vscode-input-foreground);
+    border:1px solid var(--vscode-input-border, transparent); border-radius:8px; font:inherit; cursor:pointer;
+}
+#starters button:hover { border-color:var(--vscode-focusBorder); }
+#starters button::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--vscode-charts-blue); }
+#starters button:nth-of-type(2)::before { background:var(--vscode-charts-purple); }
+#starters button:nth-of-type(3)::before { background:var(--vscode-charts-green); }

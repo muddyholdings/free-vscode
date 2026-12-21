@@ -166,9 +166,15 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
 </head>
 <body>
     <div id="chat-container">
-        <div id="messages"></div>
+        <div id="messages" role="log" aria-label="Chat"></div>
+        <div id="starters">
+            <strong>Free.ai</strong>
+            <button data-prompt="Explain this code step by step: ">Explain code</button>
+            <button data-prompt="Review this code for bugs and suggest fixes: ">Review code</button>
+            <button data-prompt="Write unit tests for this code: ">Write tests</button>
+        </div>
         <div id="input-area">
-            <textarea id="input" placeholder="Ask about your code..." rows="3"></textarea>
+            <textarea id="input" aria-label="Ask Free.ai" placeholder="Ask about your code..." rows="3"></textarea>
             <div id="buttons">
                 <button id="send-btn" title="Send">Send</button>
                 <button id="clear-btn" title="Clear chat">Clear</button>
@@ -234,6 +240,13 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
             inputEl.value = '';
         }
 
+        document.querySelectorAll('#starters button').forEach(button => {
+            button.addEventListener('click', () => {
+                inputEl.value = button.dataset.prompt + inputEl.value;
+                inputEl.focus();
+                inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
+            });
+        });
         sendBtn.addEventListener('click', sendMessage);
         clearBtn.addEventListener('click', () => {
             messagesEl.innerHTML = '';
